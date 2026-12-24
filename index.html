@@ -134,7 +134,7 @@ h1 span{display:block}h1 .b{animation:turn 7s cubic-bezier(.5,0,.2,1.15) infinit
 .card.ready{animation:wiggle 2.4s .5s infinite}@keyframes wiggle{0%,72%,100%{transform:none}76%,88%{transform:rotate(-1.8deg) scale(1.015)}82%,94%{transform:rotate(1.8deg) scale(1.015)}}
 .card.opening .wrap{z-index:2}.card.opening #phrase,.card.opening #gform{animation:word .5s 1.62s cubic-bezier(.2,.9,.3,1.3) backwards}.card.opening #wave{animation:word .3s 1.5s backwards}
 @keyframes word{from{opacity:0;transform:scale(.7)}}
-#note{display:grid;justify-items:center;gap:8px;text-align:center}#note svg{width:104px;height:80px}#note b{font-size:clamp(27px,8vw,34px);font-weight:900;font-stretch:118%;line-height:1.02;letter-spacing:-.025em}#note span{font-size:17px;font-weight:650;font-stretch:100%;line-height:1.3;max-width:17em}
+#note{display:grid;justify-items:center;gap:8px;text-align:center}#note svg{width:104px;height:80px;overflow:visible}#note b{font-size:clamp(27px,8vw,34px);font-weight:900;font-stretch:118%;line-height:1.02;letter-spacing:-.025em}#note span{font-size:17px;font-weight:650;font-stretch:100%;line-height:1.3;max-width:17em}
 .note .face{inset:0;padding:14px 18px}.note #wave{visibility:hidden}.hand .card{background:var(--gold)}
 .hand #note .ph{animation:pass 1.8s cubic-bezier(.5,0,.2,1) infinite;transform-origin:60px 80px}@keyframes pass{0%,15%{transform:translateX(-32px) rotate(-10deg)}50%,65%{transform:translateX(32px) rotate(10deg)}100%{transform:translateX(-32px) rotate(-10deg)}}
 body{transition:background-color .35s}body.hand{background:#0a5c40}
@@ -790,7 +790,7 @@ function fromLink(){const m=/^#game-([a-z]{4})$/i.exec(location.hash);if(!m)retu
 addEventListener('hashchange',()=>{if(screen==='start'||screen==='lobby')fromLink()});
 
 show('start');
-const BUILD='1798113190';
+const BUILD='1798113461';
 fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():BUILD).then(v=>{v=v.trim();if(/^\d+$/.test(v)&&v>BUILD&&screen!=='play'&&!location.search.includes(v))location.replace(location.pathname+'?b='+v+location.hash)}).catch(()=>{});
 /* back where you were after a reload, including the one that follows allowing the microphone */
 if(tab('bc-on')&&kept('bc-game5')?.code===tab('bc-on')){lobby();enterGame(tab('bc-on'))}else if(!fromLink()&&tab('bc-mode')==='two')lobby();
