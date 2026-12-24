@@ -202,44 +202,53 @@ safe-buffer/index.js:
 */
 </script>
 <script>
-/* two phones: a tiny shared store over a public message server. Everything is encrypted with the game code. */
+/* two phones: a tiny shared store over several public message servers at once, so one being down doesn't matter. Everything is encrypted with the game code. */
 {
-const URL='wss://broker.hivemq.com:8884/mqtt',ME=Math.random().toString(36).slice(2),te=new TextEncoder(),td=new TextDecoder();
+const URLS=['wss://mqtt.eclipseprojects.io:443/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://broker.emqx.io:8084/mqtt','wss://test.mosquitto.org:8081/mqtt'],ME=Math.random().toString(36).slice(2),te=new TextEncoder(),td=new TextDecoder();
 const docs=new Map(),keys=new Map();let link;
 const merge=(a,b)=>{const o={...a};for(const k in b)o[k]=b[k]&&typeof b[k]==='object'&&!Array.isArray(b[k])?merge(o[k]||{},b[k]):b[k];return o};
 const covers=(a,b)=>Object.keys(b).every(k=>k in a&&(!b[k]||typeof b[k]!=='object'||Array.isArray(b[k])||covers(a[k]||{},b[k])));
 const key=code=>{if(!keys.has(code))keys.set(code,crypto.subtle.importKey('raw',te.encode(code),'PBKDF2',false,['deriveKey']).then(k=>crypto.subtle.deriveKey({name:'PBKDF2',salt:te.encode('backwards-christmas'),iterations:250000,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])));return keys.get(code)};
-const connect=()=>link??=new Promise((ok,no)=>{
-  const c=mqtt.connect(URL,{reconnectPeriod:1500,connectTimeout:9000});
-  const t=setTimeout(()=>{c.end(true);link=null;ok(null)},10000);
-  c.on('connect',()=>{clearTimeout(t);ok(c)});
-  c.on('message',async(topic,m)=>{
-    const d=[...docs.values()].find(d=>d.topic===topic);if(!d||m.length<29)return;
-    try{
-      const p=JSON.parse(td.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:m.slice(0,12)},await key(d.code),m.slice(12))));
-      if(p.from===ME&&d.data)return;
-      const mine=d.data;d.data=mine?merge(mine,p.data):p.data;d.tell();
-      if(mine&&!covers(p.data,mine))d.push(); /* both phones wrote at once: put back what theirs missed */
-    }catch{}
-  });
+let clients=[];
+const live=()=>clients.filter(c=>c.connected);
+async function heard(topic,m){
+  const d=[...docs.values()].find(d=>d.topic===topic);if(!d||m.length<29)return;
+  try{
+    const p=JSON.parse(td.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:m.slice(0,12)},await key(d.code),m.slice(12)))),mine=d.data;
+    if(!mine){d.data=p.data;d.v=p.v;d.by=p.from;return d.tell()}
+    if(p.v===d.v&&p.from===d.by)return;
+    const theirs=p.v>d.v||(p.v===d.v&&p.from>d.by),lost=!covers(p.data,mine);
+    d.data=theirs?merge(mine,p.data):merge(p.data,mine);
+    if(theirs){d.v=p.v;d.by=p.from}
+    d.tell();
+    if(theirs?lost:p.v<d.v||!covers(mine,p.data)){if(theirs||p.v===d.v){d.v++;d.by=ME}d.push().catch(()=>{})} /* one side missed something: send the full picture round */
+  }catch{}
+}
+const connect=()=>link??=new Promise(ok=>{
+  const t=setTimeout(()=>{if(!live().length){clients.forEach(c=>c.end(true));clients=[];link=null;ok(null)}},12000);
+  clients=URLS.map(u=>{
+    const c=mqtt.connect(u,{reconnectPeriod:2500,connectTimeout:9000,resubscribe:false});
+    c.on('error',()=>{});c.on('message',heard);
+    c.on('connect',()=>{clearTimeout(t);ok(true);for(const d of docs.values()){c.subscribe(d.topic,{qos:1});if(d.data)d.push().catch(()=>{})}});
+    return c});
 });
 async function open(path){
   if(!docs.has(path)){
     const code=path.split('/')[1],h=new Uint8Array(await crypto.subtle.digest('SHA-256',te.encode('bwx1:'+path)));
     if(!docs.has(path)){
-      const d={code,topic:'bwx/'+[...h].slice(0,16).map(b=>b.toString(16).padStart(2,'0')).join(''),data:null,subs:new Set()};
+      const d={code,topic:'bwx/'+[...h].slice(0,16).map(b=>b.toString(16).padStart(2,'0')).join(''),data:null,v:0,by:'',subs:new Set()};
       d.tell=()=>d.subs.forEach(f=>f({exists:!!d.data,data:()=>d.data}));
-      d.push=async()=>{const c=await connect(),iv=crypto.getRandomValues(new Uint8Array(12)),b=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},await key(code),te.encode(JSON.stringify({from:ME,data:d.data})))),m=new Uint8Array(12+b.length);m.set(iv);m.set(b,12);
-        await Promise.race([c.publishAsync(d.topic,m,{retain:true,qos:1}),new Promise((_,no)=>setTimeout(no,9000,new Error('timeout')))])};
-      docs.set(path,d);d.ready=connect().then(c=>c.subscribeAsync(d.topic,{qos:1}));
+      d.push=async()=>{if(!await connect())throw new Error('offline');const iv=crypto.getRandomValues(new Uint8Array(12)),b=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},await key(code),te.encode(JSON.stringify({from:d.by,v:d.v,data:d.data})))),m=new Uint8Array(12+b.length);m.set(iv);m.set(b,12);
+        await Promise.race([Promise.any(live().map(c=>c.publishAsync(d.topic,m,{retain:true,qos:1}))),new Promise((_,no)=>setTimeout(no,9000,new Error('timeout')))])};
+      docs.set(path,d);d.ready=connect().then(on=>{if(!on)throw new Error('offline');live().forEach(c=>c.subscribe(d.topic,{qos:1}))});
     }
   }
   const d=docs.get(path);await d.ready;return d;
 }
 const ref=path=>({
   async get(){const d=await open(path);for(let i=0;i<40&&!d.data;i++)await new Promise(r=>setTimeout(r,75));return{exists:!!d.data,data:()=>d.data}},
-  async set(x){const d=await open(path);d.data=x;await d.push();d.tell()},
-  async update(x){const d=await open(path);d.data=merge(d.data||{},x);await d.push();d.tell()},
+  async set(x){const d=await open(path);d.data=x;d.v++;d.by=ME;await d.push();d.tell()},
+  async update(x){const d=await open(path);d.data=merge(d.data||{},x);d.v++;d.by=ME;await d.push();d.tell()},
   collection:c=>({doc:i=>ref(path+'/'+c+'/'+i)}),
   onSnapshot(f){let d;open(path).then(x=>{d=x;d.subs.add(f);if(d.data)f({exists:true,data:()=>d.data})});return()=>d?.subs.delete(f)}
 });
