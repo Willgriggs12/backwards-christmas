@@ -2,7 +2,7 @@
 <html lang="en-GB"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#dc2740"><meta name="robots" content="noindex">
 <title>Backwards Christmas</title>
-<meta property="og:title" content="Backwards Christmas"><meta property="og:description" content="Say it, flip it, copy it, guess it. Tap to play."><meta property="og:type" content="website"><meta property="og:image" content="https://willgriggs12.github.io/backwards-christmas/preview.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png"><meta property="og:title" content="Backwards Christmas"><meta property="og:description" content="Say it, flip it, copy it, guess it. Tap to play."><meta property="og:type" content="website"><meta property="og:image" content="https://willgriggs12.github.io/backwards-christmas/preview.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="A Christmas voice party game for two people on one phone or two. One records a festive phrase, the other hears it backwards, copies the noise, hears their copy reversed and gets three guesses at the phrase. A pair builds a shared score and replays the best rounds at the end. A reverse audio or backwards talking challenge, in bold red, green and white with black outlines.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..900&display=swap" rel="stylesheet">
@@ -86,6 +86,7 @@ h1 span{display:block}h1 .b{animation:turn 7s cubic-bezier(.5,0,.2,1.15) infinit
 <section class="scr" id="start">
 <h1 aria-label="Backwards Christmas"><span class="b" aria-hidden="true">Backwards</span><span aria-hidden="true">Christmas</span></h1>
 <div class="tiles">
+<button class="btn" id="back" hidden></button>
 <button class="tile" id="one"><svg viewBox="0 0 62 62" fill="none" aria-hidden="true"><g transform="translate(31 31) rotate(-8)"><rect x="-12.500" y="-22" width="25" height="44" rx="6.500" fill="#dc2740"/><path d="M-6-3v6M0-8v16M6-4v8" stroke="#fff" stroke-width="3"/></g></svg><span><b>One phone</b><small>Pass it between you</small></span></button>
 <button class="tile two" id="two"><svg viewBox="0 0 62 62" fill="none" aria-hidden="true"><g transform="translate(18 33) rotate(-10)"><rect x="-12.500" y="-22" width="25" height="44" rx="6.500" fill="#dc2740"/><path d="M-6-3v6M0-8v16M6-4v8" stroke="#fff" stroke-width="3"/></g><g transform="translate(44 29) rotate(10)"><rect x="-12.500" y="-22" width="25" height="44" rx="6.500" fill="#0c8a5c"/><path d="M-6-3v6M0-8v16M6-4v8" stroke="#fff" stroke-width="3"/></g></svg><span><b>Two phones</b><small>Join up with a code</small></span></button>
 </div>
@@ -123,7 +124,7 @@ h1 span{display:block}h1 .b{animation:turn 7s cubic-bezier(.5,0,.2,1.15) infinit
 #status.in{animation:rise .32s cubic-bezier(.2,.9,.3,1.2)}
 .stage{flex:1 1 auto;padding:0 22px 6px;perspective:1100px;display:flex;align-items:center;min-height:150px}
 .card{position:relative;width:100%;height:100%;max-height:360px;background:#fff;border:3px solid var(--ink);border-radius:26px;box-shadow:7px 7px 0 var(--ink);transition:transform .6s cubic-bezier(.5,0,.2,1.15),background-color .3s .1s}
-.card.back{transform:rotateY(180deg);background:var(--gold)}.card.gift{background:var(--gold)}.card.done{background:#c9f5de}.card.miss{background:#ffe3c2}
+.card.back{background:var(--gold)}.card.gift{background:var(--gold)}.card.done{background:#c9f5de}.card.miss{background:#ffe3c2}
 .card.out{animation:out .2s ease-in forwards}.card.new{animation:deal .42s cubic-bezier(.2,.9,.3,1.15)}.card.shake{animation:shake .4s}
 @keyframes out{to{transform:translateX(-115%) rotate(-7deg)}}@keyframes deal{from{transform:translateX(115%) rotate(7deg)}}
 @keyframes shake{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
@@ -155,6 +156,7 @@ body{transition:background-color .35s}body.hand{background:#0a5c40}
 #guess{flex:1;min-height:0;width:100%;resize:none;overflow:hidden;border:3px solid var(--ink);border-radius:18px;padding:12px 16px;font:850 clamp(24px,7.6vw,32px)/1.12 Archivo,sans-serif;font-stretch:112%;letter-spacing:-.015em;background:#fff6dc;color:var(--ink);user-select:text;-webkit-user-select:text;transition:background-color .15s}
 #guess:focus{outline:none;background:#ffe9a3}
 #guess::placeholder{color:#8d7c58}
+#gform{position:relative}#gform #hint{position:absolute;right:11px;bottom:75px;height:34px;padding:0 13px;border-radius:12px;background:#fff;color:var(--ink);font-size:15px;font-weight:800;font-stretch:104%}#gform #hint.told{background:var(--gold)}#guess{padding-bottom:48px!important}
 #gform div{flex:none;height:54px;display:grid;grid-template-columns:1fr 84px;gap:12px;align-items:center}
 #gform button{height:54px;border:3px solid var(--ink);border-radius:16px;background:var(--green);color:#fff;display:grid;place-items:center}
 #gform button:active{background:var(--ink)}
@@ -203,7 +205,7 @@ button:disabled{cursor:default}.side:disabled{opacity:0;pointer-events:none}.mai
 <div class="wrap" aria-hidden="true"><i class="p p1"></i><i class="p p2"></i><i class="h"></i><i class="v"></i><svg viewBox="0 0 168 112" fill="#dc2740" stroke="#17110f" stroke-width="4" stroke-linejoin="round"><path d="M78 66L38 108 34 88 14 90 62 58Z"/><path d="M90 66l40 42 4-20 20 2-48-32Z"/><path d="M84 58C62 8 10 2 10 32s46 36 74 26Z"/><path d="M84 58C106 8 158 2 158 32s-46 36-74 26Z"/><path d="M66 46C50 28 30 24 28 34M102 46c16-18 36-22 38-12" fill="none"/><rect x="68" y="42" width="32" height="30" rx="9"/></svg></div>
 <div class="face"><p id="phrase"></p>
 <div id="note" hidden><svg viewBox="-60 -14 240 120" fill="none" stroke="#17110f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><g class="ph"><rect x="40" y="5" width="40" height="74" rx="10" fill="#dc2740"/><path d="M51 38v10M60 31v24M69 38v10" stroke="#fff"/></g></svg><b></b><span></span></div>
-<form id="gform" hidden><textarea id="guess" rows="2" placeholder="Type your guess" aria-label="Your guess" maxlength="60" autocomplete="off" enterkeyhint="go"></textarea><div><ul id="tries"></ul><button aria-label="Guess"><svg class="i" viewBox="0 0 24 24"><path d="M5 12.500l5 5 9-11"/></svg></button></div></form></div>
+<form id="gform" hidden><textarea id="guess" rows="2" placeholder="Type your guess" aria-label="Your guess" maxlength="60" autocomplete="off" enterkeyhint="go"></textarea><button type="button" id="hint">Hint</button><div><ul id="tries"></ul><button aria-label="Guess"><svg class="i" viewBox="0 0 24 24"><path d="M5 12.500l5 5 9-11"/></svg></button></div></form></div>
 <canvas id="wave" aria-hidden="true"></canvas>
 <ul id="seen" hidden></ul>
 <div class="pills" hidden><button data-p="a">Said</button><button data-p="b">Copied</button><button data-p="r">Result</button></div>
@@ -292,7 +294,7 @@ async function heard(topic,m){
 const connect=()=>link??=new Promise(ok=>{
   const t=setTimeout(()=>{if(!live().length){clients.forEach(c=>c.end(true));clients=[];link=null;ok(null)}},12000);
   clients=URLS.map(u=>{
-    const c=mqtt.connect(u,{reconnectPeriod:2500,connectTimeout:9000,resubscribe:false});
+    const c=mqtt.connect(u,{reconnectPeriod:1500,connectTimeout:7000,keepalive:20,resubscribe:false});
     c.on('error',()=>{});c.on('message',heard);
     c.on('connect',()=>{clearTimeout(t);ok(true);for(const t of lives.keys())c.subscribe(t,{qos:0});for(const d of docs.values()){c.subscribe(d.topic,{qos:1});if(d.data)d.push().catch(()=>{})}});
     return c});
@@ -304,12 +306,20 @@ async function open(path){
       const d={code,topic:'bwx/'+[...h].slice(0,16).map(b=>b.toString(16).padStart(2,'0')).join(''),data:null,v:0,by:'',subs:new Set()};
       d.tell=()=>d.subs.forEach(f=>f({exists:!!d.data,data:()=>d.data}));
       d.push=async()=>{if(!await connect())throw new Error('offline');const iv=crypto.getRandomValues(new Uint8Array(12)),b=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},await key(code),te.encode(JSON.stringify({from:d.by,v:d.v,data:d.data})))),m=new Uint8Array(12+b.length);m.set(iv);m.set(b,12);
-        await Promise.race([Promise.any(live().map(c=>c.publishAsync(d.topic,m,{retain:true,qos:1}))),new Promise((_,no)=>setTimeout(no,9000,new Error('timeout')))])};
+        const go=async ms=>{await lined();await Promise.race([Promise.any(live().map(c=>c.publishAsync(d.topic,m,{retain:true,qos:1}))),new Promise((_,no)=>setTimeout(no,ms,new Error('timeout')))])};
+        try{await go(4000)}catch{revive();await new Promise(r=>setTimeout(r,300));await go(8000)}};
       docs.set(path,d);d.ready=connect().then(on=>{if(!on)throw new Error('offline');live().forEach(c=>c.subscribe(d.topic,{qos:1}))});
     }
   }
   const d=docs.get(path);await d.ready;return d;
 }
+/* a phone that slept keeps a dead line that still says it is connected: hang up and redial */
+let revived=0;
+function revive(){if(!clients.length||Date.now()-revived<2500)return;revived=Date.now();clients.forEach(c=>c.end(true,()=>c.reconnect()))}
+let slept=0;
+document.addEventListener('visibilitychange',()=>{if(document.hidden)slept=Date.now();else if(slept&&Date.now()-slept>1500)revive()});
+addEventListener('online',revive);addEventListener('pageshow',e=>{if(e.persisted)revive()});
+const lined=async()=>{for(let i=0;i<60&&!live().length;i++)await new Promise(r=>setTimeout(r,100))};
 async function liveOn(path,cb){
   const code=path.split('/')[1],h=new Uint8Array(await crypto.subtle.digest('SHA-256',te.encode('bwl1:'+path))),topic='bwx/'+[...h].slice(0,16).map(b=>b.toString(16).padStart(2,'0')).join('');
   const L={code,cb,got:new Set()};let n=Date.now();lives.set(topic,L);if(!await connect())throw new Error('offline');live().forEach(c=>c.subscribe(topic,{qos:0}));
@@ -318,7 +328,7 @@ async function liveOn(path,cb){
 }
 const ref=path=>({
   live:cb=>liveOn(path,cb),
-  async get(){const d=await open(path);for(let i=0;i<40&&!d.data;i++)await new Promise(r=>setTimeout(r,75));return{exists:!!d.data,data:()=>d.data}},
+  async get(slow){const d=await open(path);for(let i=0;i<(slow?110:40)&&!d.data;i++){await new Promise(r=>setTimeout(r,75));if(slow&&i===26)live().forEach(c=>c.subscribe(d.topic,{qos:1}));if(slow&&i===52)revive()}return{exists:!!d.data,data:()=>d.data}},
   async set(x){const d=await open(path);d.data=x;d.v++;d.by=ME;await d.push();d.tell()},
   async update(x){const d=await open(path);d.data=merge(d.data||{},x);d.v++;d.by=ME;await d.push();d.tell()},
   collection:c=>({doc:i=>ref(path+'/'+c+'/'+i)}),
@@ -362,7 +372,10 @@ const light=(level,t)=>{
 
 /* audio */
 let ctx,analyser,busy=false,rec=null,playing=null,shown=null,live=null,job=0,flipped=false;
-const audio=()=>{ if(!ctx){ctx=new(window.AudioContext||window.webkitAudioContext)();analyser=ctx.createAnalyser();analyser.fftSize=1024} if(ctx.state!=='running')ctx.resume(); return ctx};
+let stale=false;
+const newCtx=()=>{const old=ctx;ctx=new(window.AudioContext||window.webkitAudioContext)();analyser=ctx.createAnalyser();analyser.fftSize=1024;try{old?.close()}catch{}};
+const audio=()=>{if(!ctx||(!rec&&(stale||ctx.state==='interrupted')))newCtx();stale=false;if(ctx.state!=='running')ctx.resume();return ctx};
+const ready=()=>!!ctx&&!stale&&ctx.state==='running';
 const session=t=>{try{if(navigator.audioSession)navigator.audioSession.type=t}catch{}};
 const buf=new Float32Array(1024);
 const level=()=>{analyser.getFloatTimeDomainData(buf);let s=0;for(const v of buf)s+=v*v;return Math.sqrt(s/buf.length)};
@@ -388,11 +401,12 @@ function peaks(t,n=38){const s=t.x.length/n,p=[];for(let i=0;i<n;i++){let m=0;fo
 
 
 function stopSound(){if(playing){const p=playing;playing=null;p.src.onended=null;try{p.src.stop()}catch{}p.done()}}
-function play(t){
+function play(t,again){
   stopSound();const c=audio();session('playback');
   const b=c.createBuffer(1,t.x.length,t.sr);b.copyToChannel(t.x,0);
   const src=c.createBufferSource();src.buffer=b;src.connect(analyser);analyser.connect(c.destination);
-  return new Promise(done=>{playing={src,at:c.currentTime,len:b.duration,done};src.onended=()=>{playing=null;done()};src.start()});
+  return new Promise(done=>{playing={src,at:c.currentTime,len:b.duration,done};src.onended=()=>{playing=null;done()};src.start();
+    if(!again){const at=c.currentTime;setTimeout(()=>{if(playing?.src===src&&c.currentTime-at<.02){playing=null;src.onended=null;newCtx();ctx.resume();play(t,true).then(done)}},650)}});
 }
 function chime(notes=[1319,1760]){
   if(ctx?.state!=='running')return;
@@ -481,7 +495,7 @@ const saveRound=c=>save({rounds:{[G.r]:c}});
 async function putClip(k,t){const g=G,r=g.r;if(g.ref)await g.ref.collection('clips').doc(r+k).set({s:await pack(t)});clips.set(r+k,t)}
 async function clip(k,r=G.r){
   if(clips.has(r+k))return clips.get(r+k);
-  const d=await G.ref.collection('clips').doc(r+k).get();if(!d.exists)throw 0;
+  const d=await G.ref.collection('clips').doc(r+k).get(true);if(!d.exists)throw 0;
   const t=unpack(d.data().s);clips.set(r+k,t);return t;
 }
 let cheeky=!!kept('bc-cheeky');
@@ -492,7 +506,7 @@ function pickSecret(){
   const used=new Set(Object.values(G.s.rounds||{}).map(r=>r.phrase));used.add(secret);
   secret=PHRASES[shuffle(G.s.cheeky).find(i=>!used.has(PHRASES[i]))]||secret;heard(secret);
 }
-const remember=()=>{if(G?.ref){keep('bc-game5',{code:G.code,seat:G.seat,r:G.r});tab('bc-on',G.code)}};
+const remember=()=>{if(G?.ref){keep('bc-game5',{code:G.code,seat:G.seat,r:G.r,t:Date.now()});tab('bc-on',G.code)}};
 
 const start=r=>r-r%SET,speaker=r=>(G.s.batch?Math.floor(r/SET):r)%2;
 const unsaid=r=>{for(let i=start(r);i<Math.min(G.s.total,start(r)+SET);i++)if(!round(i).said)return i;return-1};
@@ -515,25 +529,26 @@ const plural=n=>n+(n===1?' point':' points');
 const outcome=R=>R.result==='right'?'Got it! '+plural(R.pts):R.result==='close'?'Close enough! '+plural(R.pts):'Not this time';
 const li=(g,tag)=>{const e=document.createElement('li'),s=document.createElement('span'),m=document.createElement('em');e.className=tag;s.textContent=g;m.textContent=tag==='r'?'Yes':tag==='c'?'Close':'No';e.append(s,m);return e};
 
+function showHint(){const h=$('#hint'),n=text().trim().split(/\s+/).length,on=G.hint===G.r;h.textContent=on?n+(n===1?' word':' words'):'Hint';h.classList.toggle('told',on)}
 function render(){
   if(!G||screen!=='play')return;
   const v=where(),from=view,R=round(),changed=v!==view;view=v;
   const B=G.s.batch,rec1=v==='say'||v==='wrapped'||v==='check'||v==='mine';
-  $('#where').textContent=v==='pass'?'':B?`${rec1?'Record':'Phrase'} ${G.r%SET+1} of ${SET}`:`Round ${G.r+1} of ${G.s.total}`;
+  $('#where').textContent=v==='pass'?'':B?`${rec1?'Record':'Phrase'} ${G.r%SET+1}/${SET}`:`Round ${G.r+1}/${G.s.total}`;
   document.body.classList.toggle('hand',v==='pass');card.classList.toggle('note',v==='pass'||v==='mine');$('#note').hidden=v!=='pass'&&v!=='mine';
   if(v==='mine'){$('#note b').textContent=G.r?'Keep the phone':"Who's recording?";$('#note span').textContent=G.r?`You record ${B?'the next 5':'this one'}. Go where they can't hear you.`:B?"Take the phone somewhere they can't hear you. You'll record 5 phrases.":"Take the phone somewhere they can't hear you."}
   if(v==='pass'){$('#note b').textContent='Give them the phone';$('#note span').textContent=B?"All 5 are recorded. They copy and guess the lot, so don't tell them any.":"They copy and guess this one. Don't tell them what it was."}$('#pts').textContent=plural(points());
   const gift=v==='await'||v==='copy'||v==='wrapped';
   if(card.classList.contains('gift')&&!gift){card.classList.add('opening');clearTimeout(card.t);card.t=setTimeout(()=>card.classList.remove('opening'),2250)}
-  const watching=v==='sent'&&!!(R.guesses||[]).length;flipped=v==='check'||(v==='sent'&&!watching);
-  card.classList.toggle('gift',gift);card.classList.toggle('ready',v==='wrapped');card.classList.toggle('back',flipped&&!gift);
+  const watching=v==='sent'&&!!(R.guesses||[]).length;flipped=false;const backing=v==='check'||(v==='sent'&&!watching);
+  card.classList.toggle('gift',gift);card.classList.toggle('ready',v==='wrapped');card.classList.toggle('back',backing&&!gift);
   card.classList.toggle('done',v==='done'&&R.result!=='no');card.classList.toggle('miss',v==='done'&&R.result==='no');
   const words=['say','check','sent','done'].includes(v);
   phrase.hidden=!words;$('#gform').hidden=v!=='guess';
   if(words&&phrase.textContent!==text()){phrase.textContent=text();fit()}
   const g=R.guesses||[];
   pills.hidden=v!=='done';$('#seen').hidden=!watching;wave.style.visibility=v==='done'||watching?'hidden':'';if(watching)$('#seen').replaceChildren(...g.slice(-2).map(x=>li(x,mark(near(x,text())))));
-  if(v==='guess'){$('#tries').replaceChildren(...g.map(x=>li(x,mark(near(x,text())))));if(!g.length){const e=li('3 guesses','n');e.lastChild.remove();$('#tries').append(e)}}
+  if(v==='guess'){showHint();$('#tries').replaceChildren(...g.map(x=>li(x,mark(near(x,text())))));if(!g.length){const e=li('3 guesses','n');e.lastChild.remove();$('#tries').append(e)}}
   main.className='main'+(rec?' rec':['check','mine','wrapped','pass','guess','done'].includes(v)?' go':'');
   const waiting=v==='sent'||v==='await';
   if(waiting)set(main,'bell',nudged?'Nudged':'Nudge them',!nudged);else{
@@ -554,26 +569,27 @@ async function enter(v,from){
   if(v==='wrapped'){say(G.r?'Your next phrase':'Your first phrase');}
   if(v==='pass'){say('Hand it over');chime([1047,1568]);navigator.vibrate?.([120,80,120])}
   
-  if(v==='check'){shown=peaks(draft);say('Backwards');await wait(560);if(me===job){await play(reverse(draft));if(me===job)say(G.ref?'Send it?':'Happy with it?')}}
+  if(v==='check'){shown=peaks(reverse(draft));say('Backwards');await wait(560);if(me===job){await play(reverse(draft));if(me===job)say(G.ref?'Send it?':'Happy with it?')}}
   if(v==='sent'){try{shown=peaks(await clip('a'))}catch{}}
   if(v==='copy'||v==='guess'){
     if(from==='await'){if(document.hidden)notify('Your turn',"There's a phrase to copy");chime();navigator.vibrate?.([90,60,90]);say("It's here")}
     if(v==='guess'){$('#guess').value=''}
     try{const t=reverse(await clip(v==='copy'?'a':'b'));if(me!==job)return;shown=peaks(t)}catch{if(me===job)say("Couldn't load it");return}
-    if(ctx?.state==='running'){await wait(from==='await'?900:450);if(me===job)listen()}else say('Tap Listen');
+    if(ready()){await wait(from==='await'?900:450);if(me===job)listen()}else say('Tap Listen');
   }
   if(v==='done'){
     say(outcome(round()));const good=round().result!=='no';
-    if(document.hidden&&from==='sent')notify(outcome(round()),'Tap to see the result');chime(good?[1047,1319,1568,2093]:[784,587]);if(from==='sent')navigator.vibrate?.(120);
+    if(document.hidden&&from==='sent')notify(outcome(round()),'Open the game to hear it');chime(good?[1047,1319,1568,2093]:[784,587]);if(from==='sent')navigator.vibrate?.(120);
     heard(text());
     if(from==='sent'){await wait(900);if(me===job)hear('r',pills.children[2])}
   }
 }
 async function listen(){
-  const me=++job,v=view;stopSound();
+  const me=++job,v=view;stopSound();audio();
+  if(v!=='check'&&!clips.has(G.r+(v==='copy'?'a':'b')))say('Loading');
   try{
     const t=v==='check'?reverse(draft):reverse(await clip(v==='copy'?'a':'b'));if(me!==job)return;
-    shown=peaks(v==='check'?draft:t);say(v==='guess'?'And reversed':v==='copy'?'Listen':'Backwards');
+    shown=peaks(t);say(v==='guess'?'And reversed':v==='copy'?'Listen':'Backwards');
     await play(t);if(me===job&&!rec)say(v==='guess'?'What was it?':v==='copy'?'Now copy that':G.ref?'Send it?':'Happy with it?');
   }catch{if(me===job)say("Couldn't load it")}
 }
@@ -604,7 +620,7 @@ async function nudge(){
 let poking=0;
 function poked(){
   const n=G?.ref&&G.s.poke?.['s'+G.seat];if(!n||n<=(kept('bc-poke')||0))return;
-  if(rec||playing||document.hidden){if(document.hidden&&poking!==n){poking=n;notify("They're waiting for you","Tap to take your turn")}return}
+  if(rec||playing||document.hidden){if(document.hidden&&poking!==n){poking=n;notify("Your turn","The other player is ready when you are")}return}
   keep('bc-poke',n);if(Date.now()-n>864e5||view==='sent'||view==='await'||screen!=='play')return;
   const p=$('#poke');p.querySelector('b').textContent="Oi! They're waiting for you";p.hidden=true;void p.offsetWidth;p.hidden=false;card.classList.remove('poked');void card.offsetWidth;card.classList.add('poked');
   [600,1040,1500].forEach(t=>setTimeout(()=>{chime([330]);navigator.vibrate?.(70)},t));
@@ -613,7 +629,8 @@ function poked(){
 setInterval(poked,500);
 let sw=null;
 function askNotify(){try{if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').then(r=>sw=r).catch(()=>{});if('Notification'in window&&Notification.permission==='default')Notification.requestPermission()?.catch?.(()=>{})}catch{}}
-function notify(title,body){try{if('Notification'in window&&Notification.permission==='granted')(sw?.showNotification?sw.showNotification(title,{body,tag:'bc',renotify:true,vibrate:[120,80,120]}):new Notification(title,{body}))}catch{}}
+let told=0;
+function notify(title,body){if(Date.now()-told<60000)return;told=Date.now();body=title.replace(/!$/,'')+'. '+body;title='Backwards Christmas';try{if('Notification'in window&&Notification.permission==='granted')(sw?.showNotification?sw.showNotification(title,{body,tag:'bc',renotify:true,vibrate:[120,80,120],icon:'icon.png',badge:'badge.png',lang:'en-GB'}):new Notification(title,{body}))}catch{}}
 
 /* a = what was said, b = the copy as recorded, r = the copy reversed */
 async function hear(k,btn,r=G.r){
@@ -648,7 +665,9 @@ function paint(t){
 const failed=()=>say("That didn't send");
 
 /* playing */
-function startRound(){draft=null;recopy=false;covered=!G.ref&&!round().said;wrapped=!!G.ref&&!round().said&&(!G.s.batch||G.r===start(G.r));view='';if(!round().phrase)pickSecret();remember();show('play');render()}
+let lock1=null;
+async function awake(){try{if(G&&screen==='play'&&!document.hidden){if(!lock1||lock1.released)lock1=await navigator.wakeLock?.request('screen')}else if(lock1&&!lock1.released){lock1.release();lock1=null}}catch{}}
+function startRound(){draft=null;recopy=false;covered=!G.ref&&!round().said;wrapped=!!G.ref&&!round().said&&(!G.s.batch||G.r===start(G.r));view='';if(!round().phrase)pickSecret();remember();show('play');render();awake()}
 async function deal(change){
   stopSound();job++;busy=true;render();card.classList.add('out');await wait(200);
   card.style.transition='none';card.classList.remove('out');change();busy=false;
@@ -708,6 +727,7 @@ async function settle(guesses,give){
 }
 const roomy=()=>{const e=$('#guess');e.style.fontSize='';let z=parseFloat(getComputedStyle(e).fontSize);while(z>16&&(e.scrollHeight>e.clientHeight+1||e.scrollWidth>e.clientWidth))e.style.fontSize=(z-=1)+'px'};
 $('#guess').addEventListener('input',roomy);
+$('#hint').onclick=()=>{G.hint=G.r;showHint()};
 $('#guess').addEventListener('beforeinput',e=>{if(e.inputType==='insertLineBreak'||e.inputType==='insertParagraph'){e.preventDefault();$('#gform').requestSubmit()}});
 $('#gform').onsubmit=e=>{
   e.preventDefault();const i=$('#guess'),t=i.value.trim();if(!t||busy||view!=='guess')return;
@@ -718,22 +738,33 @@ $('#gform').onsubmit=e=>{
 function finish(){
   view='';show('end');$('#end').scrollTop=0;$('#where').textContent='';$('#pts').textContent='';
   const rs=[...Array(G.s.total).keys()].map(i=>({i,...round(i)})).filter(r=>r.result),got=rs.filter(r=>r.result!=='no').length;
-  $('#end .big').textContent=`${got} of ${rs.length}`;$('#end .sub').textContent=`${plural(points())} between you`;
+  $('#end .big').textContent=`${got}/${rs.length}`;$('#end .sub').textContent=`${plural(points())} between you`;
   const wrong=r=>(r.guesses||[]).filter(x=>near(x,r.phrase)<RIGHT).sort((a,b)=>near(a,r.phrase)-near(b,r.phrase))[0];
   const odd=rs.filter(r=>r.copied).sort((a,b)=>(!!wrong(b)-!!wrong(a))||(near(wrong(a)||'',a.phrase)-near(wrong(b)||'',b.phrase)))[0];
   const F=$('.fun');F.hidden=!odd;F.replaceChildren();
   const el=(t,x,c)=>{const e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;return e};
   const player=(k,x,r)=>{const b=el('button',x,'play');b.onclick=()=>b.classList.contains('on')?(job++,stopSound()):hear(k,b,r);return b};
   if(odd){const w=wrong(odd),row=el('div','','plays');row.append(player('a','Said',odd.i),player('b','Copied',odd.i),player('r','Result',odd.i));
-    F.append(el('small',w?'Funniest one':'Best one'),el('b',odd.phrase),el('p',w?`Came out as "${w}"`:odd.result==='right'?'Got it first time':'No idea at all'),row)}
+    F.append(el('small',w?'Funniest one':odd.result==='right'?'Best one':'Toughest one'),el('b',odd.phrase),el('p',w?`Came out as "${w}"`:odd.result==='right'?'Got it first time':'No idea at all'),row)}
   $('#all').replaceChildren(...rs.map(r=>{
     const l=el('li'),d=el('div'),b=player(r.copied?'r':'a','',r.i);b.setAttribute('aria-label','Play '+r.phrase);
     d.append(el('b',r.phrase),el('small',r.result==='right'?(n=>n===1?'Got it first time':`Got it on guess ${n}`)(r.guesses.length):r.result==='close'?`Close, with "${r.guesses.slice().sort((x,y)=>near(y,r.phrase)-near(x,r.phrase))[0]}"`:wrong(r)?`Guessed "${wrong(r)}"`:'Revealed'));
     l.append(d,b);return l}));
 }
 $('#more').onclick=async()=>{audio();stopSound();try{if(G.r>=G.s.total)await save({total:G.s.total+SET});startRound()}catch{}};
-function leave(){stopSound();line?.stop();line=null;$('#poke').hidden=true;job++;rec?.stop();G?.stop?.();G=null;pend=null;view='';draft=null;clips.clear();tab('bc-on',null);tab('bc-mode',null);show('start');placeInv()}
-$('#home').onclick=leave;$('#quit').onclick=()=>{if(G?.ref&&G.r>=G.s.total)keep('bc-game5',null);leave()};
+/* the last game, so Back is never the end of it: two phones from this browser, one phone while the page is open */
+let parked=null;
+function last(){const k=kept('bc-game5'),a=k&&Date.now()-(k.t||0)<864e5?k:null;return parked&&(!a||parked.t>a.t)?parked:a}
+function offerBack(){const l=last();$('#back').hidden=!l;if(l)$('#back').textContent=l.code?'Rejoin game '+l.code:'Rejoin last game'}
+async function rejoin(){
+  const l=last();if(!l)return offerBack();if(!await askMic(rejoin))return;
+  if(l.code){tab('bc-mode','two');lobby();return enterGame(l.code)}
+  G=l.G;clips.clear();l.clips.forEach((v,k)=>clips.set(k,v));parked=null;
+  if(G.r>=G.s.total)return finish();startRound();if(round().said&&!round().copied){covered=true;render()}
+}
+$('#back').onclick=rejoin;
+function leave(){if(G&&!G.ref&&Object.keys(G.s.rounds).length)parked={G,clips:new Map(clips),t:Date.now()};stopSound();line?.stop();line=null;$('#poke').hidden=true;job++;rec?.stop();G?.stop?.();G=null;pend=null;view='';draft=null;clips.clear();tab('bc-on',null);tab('bc-mode',null);show('start');placeInv();offerBack();awake()}
+$('#home').onclick=leave;$('#quit').onclick=leave;
 
 /* one phone */
 const goOne=async()=>{tab('bc-mode','one');if(!await askMic(goOne))return;how('one')};$('#one').onclick=goOne;
@@ -783,7 +814,7 @@ async function store(){
   const db=window.claude?.use?await Promise.race([window.claude.use('db'),wait(12000)]):null;if(!db)throw no;return db;
 }
 const lock=on=>{for(const b of document.querySelectorAll('#pick button,#code'))b.disabled=on};
-function lobby(){show('lobby');$('#pick').hidden=false;$('#made').hidden=true;lmsg.textContent='';lock(false);$('#pick').classList.remove('invited');$('#ph').textContent='Or join one';placeInv();store().catch(()=>{});const k=kept('bc-game5');$('#resume').hidden=!k||k.code===pend?.code;if(k)$('#resume').textContent='Carry on '+k.code}
+function lobby(){show('lobby');$('#pick').hidden=false;$('#made').hidden=true;lmsg.textContent='';lock(false);$('#pick').classList.remove('invited');$('#ph').textContent='Or join one';placeInv();store().catch(()=>{});const k=kept('bc-game5');$('#resume').hidden=!k||k.code===pend?.code;if(k)$('#resume').textContent='Rejoin game '+k.code}
 const goTwo=async()=>{tab('bc-mode','two');if(await askMic(goTwo))lobby()};$('#two').onclick=goTwo;
 const refused="You can look but not play yet. Ask for Editor access to the game.";
 function attach(ref,code,seat,s,r){
@@ -829,14 +860,14 @@ $('#resume').onclick=()=>{audio();enterGame(kept('bc-game5').code)};
 $('#again').onclick=()=>{sheet.hidden=true;then?.()};
 $('#usefile').onclick=()=>{byFile=true;sheet.hidden=true;then?.()};
 $('#copy').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(LINK+(G?.code?'#game-'+G.code:''));b.textContent='Copied'}catch{$('#sheet p').textContent=LINK;$('#sheet p').style.userSelect='text'}};
-document.addEventListener('visibilitychange',()=>{if(document.hidden)rec?.stop();line?.beat(true);poked()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){rec?.stop();stopSound();stale=true}line?.beat(true);poked();awake()});
 addEventListener('resize',()=>{fit();fitSaid()});
 const linked=()=>(/^[a-z]{4}$/i.exec(new URLSearchParams(location.search).get('game')||'')?.[0]||/^#game-([a-z]{4})$/i.exec(location.hash)?.[1]||'').toUpperCase();
 function fromLink(){const c=linked();if(!c)return false;if(G?.code===c)return true;lobby();$('#code').value=c;$('#pick').classList.add('invited');$('#ph').textContent="You're invited!";lmsg.textContent='Tap Join and allow the microphone';placeInv();return true}
 addEventListener('hashchange',()=>{if(screen==='start'||screen==='lobby')fromLink()});
 
-show('start');
-const BUILD='1798115296';
+show('start');offerBack();
+const BUILD='1798117206';
 fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():BUILD).then(v=>{v=v.trim();if(/^\d+$/.test(v)&&v>BUILD&&screen!=='play'&&!location.search.includes(v)){const q=new URLSearchParams(location.search);q.set('b',v);location.replace(location.pathname+'?'+q+location.hash)}}).catch(()=>{});
 /* back where you were after a reload, including the one that follows allowing the microphone */
 if(tab('bc-on')&&kept('bc-game5')?.code===tab('bc-on')&&(!linked()||linked()===tab('bc-on'))){lobby();enterGame(tab('bc-on'))}else if(!fromLink()&&tab('bc-mode')==='two')lobby();
