@@ -27,6 +27,17 @@ claude-share{--claude-color:#17110f;--claude-background:#fff;--claude-radius:999
 h1,h2,p{margin:0}em{font-style:normal}a{color:inherit;text-decoration:none}
 header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:52px;padding:8px 14px 0;color:#fff;position:relative;z-index:3;flex:none;font-weight:800;font-size:16px}
 header>:last-child{justify-self:end;padding-right:6px}
+#info{width:44px;height:44px;display:grid;place-items:center;margin-right:-6px}#info i{width:30px;height:30px;border:3px solid #fff;border-radius:50%;font:900 17px/24px Archivo,sans-serif;text-align:center;transition:transform .12s}#info:active i{transform:scale(.86)}
+.pitch{color:#fff;text-align:center;font-size:18px;font-weight:700;font-stretch:102%;line-height:1.3;max-width:15.5em;margin:0 auto auto;text-wrap:balance}#start h1{margin:auto 0 14px}#ipitch{display:none}#pick.invited #ipitch{display:block}
+#help{position:fixed;inset:0;z-index:12;display:grid;place-items:center;padding:16px 18px;background:rgba(23,17,15,.55);animation:dim .2s}@keyframes dim{from{opacity:0}}
+#help>div{width:100%;max-width:400px;max-height:100%;overflow-y:auto;background:#fff;border:3px solid var(--ink);border-radius:26px;box-shadow:0 7px 0 var(--ink);padding:20px 18px 16px;animation:rise .3s cubic-bezier(.2,.9,.3,1.2)}
+#help h2{font-size:28px;font-weight:850;font-stretch:118%;line-height:1;letter-spacing:-.02em;text-align:center}
+#help ol{list-style:none;margin:14px 0 18px;padding:0;display:grid;gap:11px}#help li{width:max-content;max-width:100%;animation:pop1 .42s cubic-bezier(.2,.9,.3,1.35) backwards}#help li:nth-child(2){animation-delay:.32s}#help li:nth-child(3){animation-delay:.64s}#help li:nth-child(4){animation-delay:.96s}@keyframes pop1{from{opacity:0;transform:translateY(12px) scale(.92)}}
+#help .them{justify-self:end;text-align:right}#help .end{width:100%;text-align:center}
+#help small{display:block;margin:0 6px 4px;font-size:15px;font-weight:700;font-stretch:100%}
+#help p{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:9px 14px;border:3px solid var(--ink);border-radius:18px;background:#8fdcff}#help .them p{background:var(--gold)}#help .end p{background:#c9f5de;justify-content:center;gap:18px}
+#help p b{font-size:21px;font-weight:900;font-stretch:112%;line-height:1.15;letter-spacing:-.02em;white-space:nowrap}@media(max-width:350px){#help p b{font-size:18px}#help p{padding:9px 12px}}#help p svg{flex:none;width:56px;height:20px;fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round}
+#help .m b{transform:scaleX(-1);animation:flipx .55s .75s cubic-bezier(.5,0,.2,1.2) backwards}@keyframes flipx{from{transform:none}}
 #mid{display:grid;justify-items:center;line-height:1.15}#hcode{font-size:13px;font-weight:700;font-stretch:104%;opacity:.92}#hcode:empty{display:none}
 #home{width:44px;height:44px;display:grid;place-items:center;justify-self:start}
 .scr{flex:1;min-height:0;display:flex;flex-direction:column;position:relative;z-index:2}
@@ -76,7 +87,7 @@ h1 span{display:block}h1 .b{animation:turn 7s cubic-bezier(.5,0,.2,1.15) infinit
 </style></head><body>
 <div class="flakes" aria-hidden="true"></div>
 <main class="app">
-<header><button id="home" aria-label="Leave game" hidden><svg class="i" viewBox="0 0 24 24"><path d="M14.500 5l-7 7 7 7"/></svg></button><i id="sp0"></i><span id="mid"><span id="where"></span><small id="hcode"></small></span><span><i id="share"></i><span id="pts"></span></span></header>
+<header><button id="home" aria-label="Leave game" hidden><svg class="i" viewBox="0 0 24 24"><path d="M14.500 5l-7 7 7 7"/></svg></button><i id="sp0"></i><span id="mid"><span id="where"></span><small id="hcode"></small></span><span><i id="share"></i><span id="pts"></span><button id="info" aria-label="How it works"><i>i</i></button></span></header>
 <svg class="lights" viewBox="0 0 390 74" aria-hidden="true"></svg>
 <div class="ground"><svg class="hill" viewBox="0 0 460 228" preserveAspectRatio="none" aria-hidden="true">
 <g stroke="#17110f" stroke-width="3" stroke-linejoin="round"><g id="trees"></g>
@@ -85,6 +96,7 @@ h1 span{display:block}h1 .b{animation:turn 7s cubic-bezier(.5,0,.2,1.15) infinit
 
 <section class="scr" id="start">
 <h1 aria-label="Backwards Christmas"><span class="b" aria-hidden="true">Backwards</span><span aria-hidden="true">Christmas</span></h1>
+<p class="pitch">Copy a backwards voice, then guess what it said.</p>
 <div class="tiles">
 <button class="btn" id="back" hidden></button>
 <button class="tile" id="one"><svg viewBox="0 0 62 62" fill="none" aria-hidden="true"><g transform="translate(31 31) rotate(-8)"><rect x="-12.500" y="-22" width="25" height="44" rx="6.500" fill="#dc2740"/><path d="M-6-3v6M0-8v16M6-4v8" stroke="#fff" stroke-width="3"/></g></svg><span><b>One phone</b><small>Pass it between you</small></span></button>
@@ -106,6 +118,7 @@ h1 span{display:block}h1 .b{animation:turn 7s cubic-bezier(.5,0,.2,1.15) infinit
 <button class="btn y" id="resume" hidden></button>
 <button class="btn g" id="create">Start a new game</button>
 <h2 id="ph">Or join one</h2>
+<p id="ipitch">Copy a backwards voice, then guess what it said.</p>
 <input id="code" maxlength="4" placeholder="CODE" aria-label="Game code" autocomplete="off" autocapitalize="characters" spellcheck="false">
 <button class="btn" id="join">Join</button>
 <p id="lmsg" role="status"></p>
@@ -241,6 +254,11 @@ button:disabled{cursor:default}.side:disabled{opacity:0;pointer-events:none}.mai
 <div id="inv" hidden><div id="in"><i><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l5 5 9-11"/></svg></i><span>Your friend is in</span></div><b>Invite a friend</b><div><button data-via="wa"><span style="background:#35d975"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.400-4.200A8.300 8.300 0 1 1 8.500 18.700z"/><path d="M8.500 10.200h7M8.500 13.600h4.500"/></svg></span><em>WhatsApp</em></button><button data-via="snap"><span style="background:#fff04d"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.500a2 2 0 0 1 2-2h2.500L9 4h6l1.500 2.500H19a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.600"/></svg></span><em>Snapchat</em></button><button data-via="share"><span style="background:#8fdcff"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.500M7.500 7.500L12 3.500l4.500 4M5 12v6.500a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V12"/></svg></span><em>Share</em></button><button data-via="copy"><span style="background:#fff"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.700 0l3.600-3.600a4 4 0 0 0-5.700-5.700L12.300 6M14 10a4 4 0 0 0-5.700 0l-3.600 3.600a4 4 0 0 0 5.700 5.700l1.300-1.300"/></svg></span><em>Copy link</em></button></div></div>
 <div id="toast" role="status" hidden><i><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l5 5 9-11"/></svg></i><b></b></div>
 <div id="poke" hidden role="status"><b></b><svg viewBox="0 0 300 130" fill="none" stroke="#17110f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M182 24h130v86H182z" fill="#dc2740"/><path d="M92 40c14-12 44-16 76-12v78c-26 6-58 4-72-6z" fill="#0c8a5c"/><path d="M110 40H20a14.500 14.500 0 0 0 0 29h92z" fill="#0c8a5c"/><path d="M112 69H88a11 11 0 0 0-1 21h27M114 90H98a9 9 0 0 0 0 18h24" fill="#0c8a5c"/><path d="M112 40c2-16 18-28 30-22 8 5 0 16-8 24" fill="#0c8a5c"/><path d="M22 48h16" stroke="#fff" stroke-width="3.500" opacity=".7"/><path d="M168 16c12-6 24 0 26 8 10 6 9 18 3 24 8 8 7 20 0 26 6 9 3 20-6 24-3 11-16 16-26 9-10 1-16-8-13-17-8-7-7-19 0-25-6-8-4-19 3-24-3-11 3-21 13-25z" fill="#fff"/></svg></div>
+<div id="help" role="dialog" aria-modal="true" aria-labelledby="ht" hidden><div>
+<h2 id="ht">One round</h2>
+<ol><li class="you"><small>You say</small><p><b>Jingle bells</b><svg viewBox="0 0 76 26" aria-hidden="true"><path d="M4 10.5v5"/><path d="M11.5 3v20"/><path d="M19 6.5v13"/><path d="M26.5 9v8"/><path d="M34 4.5v17"/><path d="M41.5 1v24"/><path d="M49 7v12"/><path d="M56.5 8.5v9"/><path d="M64 10.5v5"/><path d="M71.5 11.5v3"/></svg></p></li><li class="them"><small>They hear it backwards</small><p class="m"><b>Jingle bells</b><svg viewBox="0 0 76 26" aria-hidden="true"><path d="M4 11.5v3"/><path d="M11.5 10.5v5"/><path d="M19 8.5v9"/><path d="M26.5 7v12"/><path d="M34 1v24"/><path d="M41.5 4.5v17"/><path d="M49 9v8"/><path d="M56.5 6.5v13"/><path d="M64 3v20"/><path d="M71.5 10.5v5"/></svg></p></li><li class="them"><small>They copy that noise</small><p><b>Sleb elgnij</b><svg viewBox="0 0 76 26" aria-hidden="true"><path d="M4 11v4"/><path d="M11.5 9.5v7"/><path d="M19 9v8"/><path d="M26.5 6v14"/><path d="M34 2v22"/><path d="M41.5 5.5v15"/><path d="M49 8v10"/><path d="M56.5 7v12"/><path d="M64 4v18"/><path d="M71.5 9.5v7"/></svg></p></li><li class="end"><small>Flip it back and they guess</small><p><b>Jungle balls?</b><svg viewBox="0 0 76 26" aria-hidden="true"><path d="M4 9.5v7"/><path d="M11.5 4v18"/><path d="M19 7v12"/><path d="M26.5 8v10"/><path d="M34 5.5v15"/><path d="M41.5 2v22"/><path d="M49 6v14"/><path d="M56.5 9v8"/><path d="M64 9.5v7"/><path d="M71.5 11v4"/></svg></p></li></ol>
+<button class="btn g" id="gotit">Got it</button>
+</div></div>
 <div id="sheet" role="alertdialog" aria-labelledby="st" hidden><b id="st">The microphone didn't start</b><p></p><button id="usefile">Use my phone's recorder</button><div><button id="again">Try again</button><button id="copy">Copy link</button></div></div>
 <input type="file" id="file" accept="audio/*" capture hidden>
 </main>
@@ -524,7 +542,7 @@ function fitSaid(){status.style.fontSize='';let z=parseFloat(getComputedStyle(st
 function say(t){if(t===said)return;said=t;status.textContent=t;fitSaid();status.classList.remove('in');void status.offsetWidth;status.classList.add('in')}
 function set(b,icon,label,on=true){if(b.dataset.k!==label){b.dataset.k=label;b.querySelector('span').innerHTML=ICON[icon];b.querySelector('em').textContent=label}b.disabled=!on}
 const off=b=>b.disabled=true;
-const show=s=>{screen=s;for(const x of['start','how','lobby','play','end'])$('#'+x).hidden=x!==s;$('#home').hidden=s==='start';$('#sp0').hidden=s!=='start';$('#share').hidden=s!=='start';document.body.classList.remove('hand');if(s==='start'||s==='lobby'||s==='how'){$('#where').textContent='';$('#pts').textContent=''}$('#hcode').textContent=G?.code&&(s==='play'||s==='end')?'Code '+G.code:''};
+const show=s=>{screen=s;for(const x of['start','how','lobby','play','end'])$('#'+x).hidden=x!==s;$('#home').hidden=s==='start';$('#sp0').hidden=s!=='start';$('#share').hidden=s!=='start';$('#info').hidden=s==='play'||s==='end';document.body.classList.remove('hand');if(s==='start'||s==='lobby'||s==='how'){$('#where').textContent='';$('#pts').textContent=''}$('#hcode').textContent=G?.code&&(s==='play'||s==='end')?'Code '+G.code:''};
 const plural=n=>n+(n===1?' point':' points');
 const outcome=R=>R.result==='right'?'Got it! '+plural(R.pts):R.result==='close'?'Close enough! '+plural(R.pts):'Not this time';
 const li=(g,tag)=>{const e=document.createElement('li'),s=document.createElement('span'),m=document.createElement('em');e.className=tag;s.textContent=g;m.textContent=tag==='r'?'Yes':tag==='c'?'Close':'No';e.append(s,m);return e};
@@ -857,6 +875,9 @@ const goJoin=async()=>{if(await askMic(goJoin)){askNotify();enterGame($('#code')
 $('#code').onkeydown=e=>{if(e.key==='Enter'){e.target.blur();$('#join').click()}};
 $('#resume').onclick=()=>{audio();enterGame(kept('bc-game5').code)};
 
+const help=on=>{$('#help').hidden=!on;(on?$('#gotit'):$('#info')).focus({preventScroll:true})};
+$('#info').onclick=()=>help(true);$('#gotit').onclick=()=>help(false);$('#help').onclick=e=>{if(e.target.id==='help')help(false)};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#help').hidden)help(false)});
 $('#again').onclick=()=>{sheet.hidden=true;then?.()};
 $('#usefile').onclick=()=>{byFile=true;sheet.hidden=true;then?.()};
 $('#copy').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(LINK+(G?.code?'#game-'+G.code:''));b.textContent='Copied'}catch{$('#sheet p').textContent=LINK;$('#sheet p').style.userSelect='text'}};
@@ -867,7 +888,7 @@ function fromLink(){const c=linked();if(!c)return false;if(G?.code===c)return tr
 addEventListener('hashchange',()=>{if(screen==='start'||screen==='lobby')fromLink()});
 
 show('start');offerBack();
-const BUILD='1798118733';
+const BUILD='1798128653';
 fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():BUILD).then(v=>{v=v.trim();if(/^\d+$/.test(v)&&v>BUILD&&screen!=='play'&&!location.search.includes(v)){const q=new URLSearchParams(location.search);q.set('b',v);location.replace(location.pathname+'?'+q+location.hash)}}).catch(()=>{});
 /* back where you were after a reload, including the one that follows allowing the microphone */
 if(tab('bc-on')&&kept('bc-game5')?.code===tab('bc-on')&&(!linked()||linked()===tab('bc-on'))){lobby();enterGame(tab('bc-on'))}else if(!fromLink()&&tab('bc-mode')==='two')lobby();
