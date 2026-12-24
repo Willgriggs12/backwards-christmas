@@ -26,6 +26,7 @@ claude-share{--claude-color:#17110f;--claude-background:#fff;--claude-radius:999
 h1,h2,p{margin:0}em{font-style:normal}a{color:inherit;text-decoration:none}
 header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:52px;padding:8px 14px 0;color:#fff;position:relative;z-index:3;flex:none;font-weight:800;font-size:16px}
 header>:last-child{justify-self:end;padding-right:6px}
+#mid{display:grid;justify-items:center;line-height:1.15}#hcode{font-size:13px;font-weight:700;font-stretch:104%;opacity:.92}#hcode:empty{display:none}
 #home{width:44px;height:44px;display:grid;place-items:center;justify-self:start}
 .scr{flex:1;min-height:0;display:flex;flex-direction:column;position:relative;z-index:2}
 .ground{position:absolute;inset:auto 0 0;height:228px;z-index:0}
@@ -64,7 +65,7 @@ h1 span{display:block}h1 .b{animation:turn 7s cubic-bezier(.5,0,.2,1.15) infinit
 </style></head><body>
 <div class="flakes" aria-hidden="true"></div>
 <main class="app">
-<header><button id="home" aria-label="Leave game" hidden><svg class="i" viewBox="0 0 24 24"><path d="M14.500 5l-7 7 7 7"/></svg></button><i id="sp0"></i><span id="where"></span><span><i id="share"></i><span id="pts"></span></span></header>
+<header><button id="home" aria-label="Leave game" hidden><svg class="i" viewBox="0 0 24 24"><path d="M14.500 5l-7 7 7 7"/></svg></button><i id="sp0"></i><span id="mid"><span id="where"></span><small id="hcode"></small></span><span><i id="share"></i><span id="pts"></span></span></header>
 <svg class="lights" viewBox="0 0 390 74" aria-hidden="true"></svg>
 <div class="ground"><svg class="hill" viewBox="0 0 460 228" preserveAspectRatio="none" aria-hidden="true">
 <g stroke="#17110f" stroke-width="3" stroke-linejoin="round"><g id="trees"></g>
@@ -83,7 +84,7 @@ h1 span{display:block}h1 .b{animation:turn 7s cubic-bezier(.5,0,.2,1.15) infinit
 <h2 class="ask">How do you want to play?</h2>
 <div class="seg" role="group" aria-label="Phrases"><button data-c="" aria-pressed="true">Family</button><button data-c="1" aria-pressed="false">Cheeky</button></div>
 <div class="tiles">
-<button class="tile two" data-b="1"><i>6</i><span><b>All in one go</b><small id="hb"></small></span></button>
+<button class="tile two" data-b="1"><i>5</i><span><b>All in one go</b><small id="hb"></small></span></button>
 <button class="tile" data-b=""><i>1</i><span><b>Take turns</b><small id="ht"></small></span></button>
 </div>
 </section>
@@ -155,7 +156,16 @@ body{transition:background-color .35s}body.hand{background:#0a5c40}
 .pills button,.play{display:flex;align-items:center;justify-content:center;gap:6px;min-height:50px;border:3px solid var(--ink);border-radius:15px;background:#fff;font-size:14px;font-weight:800;font-stretch:100%}
 .pills button::before,.play::before{content:"";border:solid transparent;border-width:6px 0 6px 10px;border-left-color:currentColor}
 .on.on{background:var(--ink);color:#fff}
-.controls{flex:none;height:228px;padding:56px 14px 0;display:grid;grid-template-columns:1fr 124px 1fr;justify-items:center;align-items:start}
+#peer{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;align-items:center;gap:8px;font-size:15px;font-weight:700;font-stretch:102%}
+#peer i{width:12px;height:12px;border-radius:50%;border:2.5px solid var(--ink);background:#cfc8c4}#peer.here i{background:#2fd08a}#peer.rec i{background:var(--red);animation:blink 1s infinite}@keyframes blink{50%{opacity:.25}}
+#poke{position:absolute;inset:0;z-index:8;pointer-events:none;overflow:hidden}
+#poke svg{position:absolute;right:-14px;top:47%;width:min(78%,300px);animation:poke 3.4s cubic-bezier(.4,0,.2,1) both}
+@keyframes poke{0%,100%{transform:translateX(112%)}12%{transform:translateX(14%)}18%{transform:none}25%{transform:translateX(16%)}31%{transform:none}38%{transform:translateX(16%)}44%{transform:none}52%,86%{transform:translateX(10%)}}
+#poke b{position:absolute;left:22px;right:22px;top:calc(47% - 74px);padding:13px 14px;background:#fff;border:3px solid var(--ink);border-radius:18px;box-shadow:0 6px 0 var(--ink);font-size:21px;font-weight:850;font-stretch:112%;line-height:1.1;text-align:center;animation:say 3.4s cubic-bezier(.2,.9,.3,1.3) both}
+@keyframes say{0%,14%{opacity:0;transform:scale(.6) rotate(-4deg)}22%,88%{opacity:1;transform:rotate(-2deg)}100%{opacity:0;transform:scale(.8)}}
+.card.poked{animation:poked 3.4s}@keyframes poked{0%,16%,23%,29%,36%,42%,50%{transform:none}18.500%,31.500%,44.500%{transform:translateX(-11px) rotate(-1.6deg)}}
+@media(max-height:660px){#peer{bottom:7px;font-size:14px}}
+.controls{position:relative;flex:none;height:228px;padding:56px 14px 0;display:grid;grid-template-columns:1fr 124px 1fr;justify-items:center;align-items:start}
 .side{margin-top:34px;display:grid;justify-items:center;gap:9px;font-size:14px;transition:opacity .2s}
 .side span,.main span{display:grid;place-items:center;border:3px solid var(--ink);border-radius:50%;transition:transform .09s,box-shadow .09s,background-color .2s}
 .side span{width:56px;height:56px;background:#fff;box-shadow:0 4px 0 var(--ink)}
@@ -187,8 +197,8 @@ button:disabled{cursor:default}.side:disabled{opacity:0;pointer-events:none}.mai
 <div class="controls">
 <button class="side" id="left"><span></span><em></em></button>
 <button class="main" id="main"><svg class="ring" viewBox="0 0 124 124" aria-hidden="true"><circle cx="62" cy="62" r="56"/></svg><span></span><em></em></button>
-<a class="main" id="nudge" target="_blank" rel="noopener" hidden><span><svg class="i" viewBox="0 0 24 24"><path d="M6 16.500V11a6 6 0 0 1 12 0v5.500l1.500 2h-15zM10 21h4"/></svg></span><em>Nudge them</em></a>
 <button class="side" id="right"><span></span><em></em></button>
+<p id="peer" hidden><i></i><span></span></p>
 </div>
 </section>
 
@@ -210,8 +220,9 @@ button:disabled{cursor:default}.side:disabled{opacity:0;pointer-events:none}.mai
 </style>
 <section class="scr" id="end" hidden>
 <p class="big"></p><p class="sub"></p><div class="fun"></div><ul id="all"></ul>
-<button class="btn g" id="more">6 more, swap roles</button><button class="btn" id="quit">Back to start</button>
+<button class="btn g" id="more">5 more, swap roles</button><button class="btn" id="quit">Back to start</button>
 </section>
+<div id="poke" hidden role="status"><b></b><svg viewBox="0 0 300 130" fill="none" stroke="#17110f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M182 24h130v86H182z" fill="#dc2740"/><path d="M92 40c14-12 44-16 76-12v78c-26 6-58 4-72-6z" fill="#0c8a5c"/><path d="M110 40H20a14.500 14.500 0 0 0 0 29h92z" fill="#0c8a5c"/><path d="M112 69H88a11 11 0 0 0-1 21h27M114 90H98a9 9 0 0 0 0 18h24" fill="#0c8a5c"/><path d="M112 40c2-16 18-28 30-22 8 5 0 16-8 24" fill="#0c8a5c"/><path d="M22 48h16" stroke="#fff" stroke-width="3.500" opacity=".7"/><path d="M168 16c12-6 24 0 26 8 10 6 9 18 3 24 8 8 7 20 0 26 6 9 3 20-6 24-3 11-16 16-26 9-10 1-16-8-13-17-8-7-7-19 0-25-6-8-4-19 3-24-3-11 3-21 13-25z" fill="#fff"/></svg></div>
 <div id="sheet" role="alertdialog" aria-labelledby="st" hidden><b id="st">The microphone didn't start</b><p></p><button id="usefile">Use my phone's recorder</button><div><button id="again">Try again</button><button id="copy">Copy link</button></div></div>
 <input type="file" id="file" accept="audio/*" capture hidden>
 </main>
@@ -246,7 +257,10 @@ const covers=(a,b)=>Object.keys(b).every(k=>k in a&&(!b[k]||typeof b[k]!=='objec
 const key=code=>{if(!keys.has(code))keys.set(code,crypto.subtle.importKey('raw',te.encode(code),'PBKDF2',false,['deriveKey']).then(k=>crypto.subtle.deriveKey({name:'PBKDF2',salt:te.encode('backwards-christmas'),iterations:250000,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])));return keys.get(code)};
 let clients=[];
 const live=()=>clients.filter(c=>c.connected);
+const lives=new Map();
 async function heard(topic,m){
+  const L=lives.get(topic);
+  if(L){try{const p=JSON.parse(td.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:m.slice(0,12)},await key(L.code),m.slice(12))));if(p.from!==ME&&!L.got.has(p.from+p.n)){L.got.add(p.from+p.n);L.cb(p.data)}}catch{}return}
   const d=[...docs.values()].find(d=>d.topic===topic);if(!d||m.length<29)return;
   try{
     const p=JSON.parse(td.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:m.slice(0,12)},await key(d.code),m.slice(12)))),mine=d.data;
@@ -264,7 +278,7 @@ const connect=()=>link??=new Promise(ok=>{
   clients=URLS.map(u=>{
     const c=mqtt.connect(u,{reconnectPeriod:2500,connectTimeout:9000,resubscribe:false});
     c.on('error',()=>{});c.on('message',heard);
-    c.on('connect',()=>{clearTimeout(t);ok(true);for(const d of docs.values()){c.subscribe(d.topic,{qos:1});if(d.data)d.push().catch(()=>{})}});
+    c.on('connect',()=>{clearTimeout(t);ok(true);for(const t of lives.keys())c.subscribe(t,{qos:0});for(const d of docs.values()){c.subscribe(d.topic,{qos:1});if(d.data)d.push().catch(()=>{})}});
     return c});
 });
 async function open(path){
@@ -280,7 +294,14 @@ async function open(path){
   }
   const d=docs.get(path);await d.ready;return d;
 }
+async function liveOn(path,cb){
+  const code=path.split('/')[1],h=new Uint8Array(await crypto.subtle.digest('SHA-256',te.encode('bwl1:'+path))),topic='bwx/'+[...h].slice(0,16).map(b=>b.toString(16).padStart(2,'0')).join('');
+  const L={code,cb,got:new Set()};let n=Date.now();lives.set(topic,L);if(!await connect())throw new Error('offline');live().forEach(c=>c.subscribe(topic,{qos:0}));
+  return{stop(){if(lives.get(topic)===L){lives.delete(topic);live().forEach(c=>c.unsubscribe(topic))}},
+    async send(data){const iv=crypto.getRandomValues(new Uint8Array(12)),b=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},await key(code),te.encode(JSON.stringify({from:ME,n:n++,data})))),m=new Uint8Array(12+b.length);m.set(iv);m.set(b,12);live().forEach(c=>c.publish(topic,m,{qos:0}))}};
+}
 const ref=path=>({
+  live:cb=>liveOn(path,cb),
   async get(){const d=await open(path);for(let i=0;i<40&&!d.data;i++)await new Promise(r=>setTimeout(r,75));return{exists:!!d.data,data:()=>d.data}},
   async set(x){const d=await open(path);d.data=x;d.v++;d.by=ME;await d.push();d.tell()},
   async update(x){const d=await open(path);d.data=merge(d.data||{},x);d.v++;d.by=ME;await d.push();d.tell()},
@@ -292,14 +313,14 @@ window.claude={use:async n=>n==='db'&&await connect()?{doc:ref}:null};
 </script>
 <script>
 {
-const LINK=location.origin+location.pathname, MAX=8, SET=6;
+const LINK=location.origin+location.pathname, MAX=8, SET=5;
 const PHRASES=`Merry Christmas|Jingle bells|Pigs in blankets|Ho ho ho|Father Christmas|Mince pies|Brussels sprouts|Happy New Year|Mistletoe and wine|Rudolph the reindeer|Bah humbug|Christmas crackers|Silent night|Under the mistletoe|Christmas pudding|Boxing Day|Stocking fillers|Turkey and stuffing|Gingerbread house|The naughty list|Frosty the snowman|Candy canes|Secret Santa|Christmas jumper|Snowball fight|Up the chimney|Batteries not included|He's behind you|Three wise men|Gold, frankincense and myrrh|Brandy butter|Deck the halls|Is it snowing yet?|Pass the gravy|Who wants a sprout?|Keep the receipt|Elf on a shelf|Santa's little helper|All the trimmings|Yorkshire pudding|Partridge in a pear tree|Five gold rings|Mulled wine|Christmas Eve|Hang up your stocking|Turkey sandwiches|Tangled fairy lights|Star on the tree|You shouldn't have|Socks again|Sleigh bells|Wrapping paper|Cheese and biscuits|Milk and a carrot|Lords a-leaping|One more chocolate|The King's Speech|Carols by candlelight|Good King Wenceslas|It's Christmas!|Christmas dinner|Ding dong merrily|Hot chocolate and marshmallows|Santa's sleigh|Reindeer food|Lumps of coal|Gingerbread man|Snow angels|Chestnuts roasting|Christmas carol|Paper hats|Terrible cracker jokes|Tin of biscuits|Chocolate coins|Christmas cactus|Nativity play|Tea towel shepherd|Little donkey|Twelve days of Christmas|Two turtle doves|Three French hens|Roast potatoes|Bread sauce|Cranberry sauce|Bubble and squeak|Christmas number one|The North Pole|Santa's workshop|Naughty or nice?|Letters to Santa|Advent calendar|Open the first door|White Christmas|Woolly mittens|Sticky tape everywhere|Is it for me?|Just what I wanted|Falling asleep on the sofa|New Year's resolution|Auld Lang Syne|Snowman's carrot nose|Yule log|Icing sugar snow|Pantomime dame|Oh no it isn't!|Christmas shopping|Ugly Christmas jumper|Jingle all the way`.split('|');
 const FAMILY=PHRASES.length;
 PHRASES.push(...`Santa's big sack|Pull my cracker|Spank me, Santa|Frosty nipples|Jingle my bells|Nice baubles|Unwrap me slowly|Warm my chestnuts|Slide down my chimney|Well hung stockings|What a big package|Stuff my turkey|Baste me, baby|Naughty but nice|Come sit on my knee|Santa only comes once a year|Sexy Santa|Stockings and suspenders|Ho ho hungover|Sprout farts|Silent but deadly|Moist Christmas cake|Edible underwear|Strip Monopoly|Lick my candy cane|Naked snow angels|Hide the sausage roll|Pigs out of blankets|Ding dong!|Get your tinsel out|Three wise men walk into a bar|Polish my baubles|Fondle my baubles|Tickle my tinsel|Tug on my tinsel|Empty Santa's sack|Santa's got wood|Big fat Yule log|Drop a Yule log|Glaze my ham|Butter my parsnips|Pour gravy on me|Stuffed from behind|Breast or leg?|I'm a thigh man|Nibble my gingerbread|Lick the spoon|Cream on my pudding|Put your sprouts away|Grandma's windy sprouts|Blame it on the dog|Who farted at dinner?|Naughty elf handcuffs|Mrs Claus is frisky|Santa saw everything|Santa's tight trousers|Santa's hairy belly|Santa's lap dance|Reindeer in leather|Ride my sleigh|Mount the reindeer|Grab my antlers|Crack my nuts|Roast my nuts|Hairy chestnuts|Big hairy baubles|Low hanging baubles|Mistletoe on my belt|That's not a carrot|Snowman's stiff carrot|Shrinkage in the snow|Freezing cold snowballs|Handful of snowballs|Melt my snowman|Bend over, snowman|Set fire to my pudding|Wobbly jelly bum|Stuck up the chimney|Santa's sooty bottom|Wrapped and ready|Rip my wrapping off|Don't squeeze the package|It's bigger than last year|Does it need batteries?|Ooh, it vibrates!|Thong in my stocking|Something hard in my stocking|Fill my stocking|Deck my balls|Holly in my pants|Tinsel up my bum|The fairy's sore bottom|Christmas jumper, no trousers|Gravy down my cleavage|Moist mince pies|Three French hens, one bed|Eight maids a-milking, oh my!|Ten lords a-leaping naked|Hot and spicy mulled wine|Whip my cream|Squeeze my satsumas|Granny's got the handcuffs|Santa forgot his pants|Rudolph's got the horn|Sit on my snowman|Two turtle doves at it again|Nuts about your nuts|Keep your elf to yourself`.split('|'));
 const $=s=>document.querySelector(s), wait=ms=>new Promise(r=>setTimeout(r,ms));
 const card=$('.card'),phrase=$('#phrase'),status=$('#status'),main=$('#main'),left=$('#left'),right=$('#right'),wave=$('#wave'),sheet=$('#sheet'),pills=$('.pills'),lmsg=$('#lmsg');
 const svg=d=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
-const ICON={mic:svg('<rect x="8.500" y="2.500" width="7" height="12" rx="3.500"/><path d="M5 11.500a7 7 0 0 0 14 0M12 18.500v3"/>'),stop:svg('<rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/>'),next:svg('<path d="M4.500 12h15M13 5.500l6.500 6.500-6.500 6.500"/>'),redo:svg('<path d="M4.500 4.500V10H10"/><path d="M5 10a7.800 7.800 0 1 1-.6 4.500"/>'),skip:svg('<path d="M5 5.500l9 6.500-9 6.500zM18.500 5.500v13"/>'),
+const ICON={mic:svg('<rect x="8.500" y="2.500" width="7" height="12" rx="3.500"/><path d="M5 11.500a7 7 0 0 0 14 0M12 18.500v3"/>'),stop:svg('<rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/>'),next:svg('<path d="M4.500 12h15M13 5.500l6.500 6.500-6.500 6.500"/>'),redo:svg('<path d="M4.500 4.500V10H10"/><path d="M5 10a7.800 7.800 0 1 1-.6 4.500"/>'),bell:svg('<path d="M6 16.500V11a6 6 0 0 1 12 0v5.500l1.500 2h-15zM10 21h4"/>'),skip:svg('<path d="M5 5.500l9 6.500-9 6.500zM18.500 5.500v13"/>'),
 ear:svg('<path d="M4 9.500v5h3.600L13 19V5L7.600 9.500z"/><path d="M16.500 9a4.200 4.200 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11"/>'),send:svg('<path d="M21 3L10 14M21 3l-6.500 18L10 14 3 9.500z"/>'),gift:svg('<rect x="4" y="10.500" width="16" height="10" rx="1.500"/><path d="M2.500 7h19v3.500h-19zM12 7v13.500M12 7C10 2 5 2.500 6.500 5.500 7.200 7 12 7 12 7s4.800 0 5.500-1.500C19 2.500 14 2 12 7z"/>'),eye:svg('<path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="2.500"/>')};
 const keep=(k,v)=>{try{v===undefined?0:v===null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch{}},kept=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
 const tab=(k,v)=>{try{v===undefined?0:v===null?sessionStorage.removeItem(k):sessionStorage.setItem(k,v);return sessionStorage.getItem(k)}catch{return null}};
@@ -455,7 +476,7 @@ function pickSecret(){
   const used=new Set(Object.values(G.s.rounds||{}).map(r=>r.phrase));used.add(secret);
   secret=PHRASES[shuffle(G.s.cheeky).find(i=>!used.has(PHRASES[i]))]||secret;heard(secret);
 }
-const remember=()=>{if(G?.ref){keep('bc-game',{code:G.code,seat:G.seat,r:G.r});tab('bc-on',G.code)}};
+const remember=()=>{if(G?.ref){keep('bc-game5',{code:G.code,seat:G.seat,r:G.r});tab('bc-on',G.code)}};
 
 const start=r=>r-r%SET,speaker=r=>(G.s.batch?Math.floor(r/SET):r)%2;
 const unsaid=r=>{for(let i=start(r);i<Math.min(G.s.total,start(r)+SET);i++)if(!round(i).said)return i;return-1};
@@ -472,7 +493,7 @@ let said='';
 function say(t){if(t===said)return;said=t;status.textContent=t;status.classList.remove('in');void status.offsetWidth;status.classList.add('in')}
 function set(b,icon,label,on=true){if(b.dataset.k!==label){b.dataset.k=label;b.querySelector('span').innerHTML=ICON[icon];b.querySelector('em').textContent=label}b.disabled=!on}
 const off=b=>b.disabled=true;
-const show=s=>{screen=s;for(const x of['start','how','lobby','play','end'])$('#'+x).hidden=x!==s;$('#home').hidden=s==='start';$('#sp0').hidden=s!=='start';$('#share').hidden=s!=='start';document.body.classList.remove('hand');if(s==='start'||s==='lobby'||s==='how'){$('#where').textContent='';$('#pts').textContent=''}};
+const show=s=>{screen=s;for(const x of['start','how','lobby','play','end'])$('#'+x).hidden=x!==s;$('#home').hidden=s==='start';$('#sp0').hidden=s!=='start';$('#share').hidden=s!=='start';document.body.classList.remove('hand');if(s==='start'||s==='lobby'||s==='how'){$('#where').textContent='';$('#pts').textContent=''}$('#hcode').textContent=G?.code&&(s==='play'||s==='end')?'Code '+G.code:''};
 const plural=n=>n+(n===1?' point':' points');
 const outcome=R=>R.result==='right'?'Got it! '+plural(R.pts):R.result==='close'?'Close enough! '+plural(R.pts):'Not this time';
 const li=(g,tag)=>{const e=document.createElement('li'),s=document.createElement('span'),m=document.createElement('em');e.className=tag;s.textContent=g;m.textContent=tag==='r'?'Yes':tag==='c'?'Close':'No';e.append(s,m);return e};
@@ -483,8 +504,8 @@ function render(){
   const B=G.s.batch,rec1=v==='say'||v==='wrapped'||v==='check'||v==='mine';
   $('#where').textContent=v==='pass'?'':B?`${rec1?'Record':'Phrase'} ${G.r%SET+1} of ${SET}`:`Round ${G.r+1} of ${G.s.total}`;
   document.body.classList.toggle('hand',v==='pass');card.classList.toggle('note',v==='pass'||v==='mine');$('#note').hidden=v!=='pass'&&v!=='mine';
-  if(v==='mine'){$('#note b').textContent=G.r?'Keep the phone':"Who's recording?";$('#note span').textContent=G.r?`You record ${B?'the next 6':'this one'}. Go where they can't hear you.`:B?"Take the phone somewhere they can't hear you. You'll record 6 phrases.":"Take the phone somewhere they can't hear you."}
-  if(v==='pass'){$('#note b').textContent='Give them the phone';$('#note span').textContent=B?"All 6 are recorded. They copy and guess the lot, so don't tell them any.":"They copy and guess this one. Don't tell them what it was."}$('#pts').textContent=plural(points());
+  if(v==='mine'){$('#note b').textContent=G.r?'Keep the phone':"Who's recording?";$('#note span').textContent=G.r?`You record ${B?'the next 5':'this one'}. Go where they can't hear you.`:B?"Take the phone somewhere they can't hear you. You'll record 5 phrases.":"Take the phone somewhere they can't hear you."}
+  if(v==='pass'){$('#note b').textContent='Give them the phone';$('#note span').textContent=B?"All 5 are recorded. They copy and guess the lot, so don't tell them any.":"They copy and guess this one. Don't tell them what it was."}$('#pts').textContent=plural(points());
   const gift=v==='await'||v==='copy'||v==='wrapped';
   if(card.classList.contains('gift')&&!gift){card.classList.add('opening');clearTimeout(card.t);card.t=setTimeout(()=>card.classList.remove('opening'),2250)}
   const watching=v==='sent'&&!!(R.guesses||[]).length;flipped=v==='check'||(v==='sent'&&!watching);
@@ -497,15 +518,15 @@ function render(){
   pills.hidden=v!=='done';$('#seen').hidden=!watching;wave.style.visibility=v==='done'||watching?'hidden':'';if(watching)$('#seen').replaceChildren(...g.slice(-2).map(x=>li(x,mark(near(x,text())))));
   if(v==='guess'){$('#tries').replaceChildren(...g.map(x=>li(x,mark(near(x,text())))));if(!g.length){const e=li('3 guesses','n');e.lastChild.remove();$('#tries').append(e)}}
   main.className='main'+(rec?' rec':['check','mine','wrapped','pass','guess','done'].includes(v)?' go':'');
-  main.hidden=v==='sent'||v==='await';$('#nudge').hidden=!main.hidden;
-  if(!main.hidden){
+  const waiting=v==='sent'||v==='await';
+  if(waiting)set(main,'bell',nudged?'Nudged':'Nudge them',!nudged);else{
     if(rec)set(main,'stop','Stop');
     else set(main,...({wrapped:['gift','Open',true],say:['mic','Record'],copy:['mic','Record'],check:G.ref?['send','Send']:['next',G.s.batch&&G.r%SET<SET-1?'Next':'Done'],mine:['mic',"I'm ready"],pass:['next',"I've got it"],guess:['ear','Listen'],done:['next',G.r+1>=G.s.total?'Finish':'Next']})[v],!busy);
   }
   const idle=!busy&&!rec;
   if(v==='check'||v==='copy')set(left,'ear','Listen',idle);else if(v==='guess')set(left,'redo','Copy again',idle);else off(left);
-  if(v==='say')set(right,'skip','Skip',idle);else if(v==='check')set(right,'redo','Redo',idle);else if(v==='guess')set(right,'eye','Reveal',idle);else off(right);
-  if(v==='sent')say(R.copied?"They're guessing":'Sent');
+  if(v==='say')set(right,'skip','Skip',idle);else if(v==='check')set(right,'redo','Redo',idle);else if(v==='guess')set(right,'eye','Reveal',idle);else if(waiting&&!here())set(right,'send','WhatsApp');else off(right);
+  showPeer();
   if(changed)enter(v,from);
 }
 async function enter(v,from){
@@ -514,18 +535,18 @@ async function enter(v,from){
   if(v==='mine')say(G.r?'Swap roles':'Get ready');
   if(v==='wrapped'){say(G.r?'Your next phrase':'Your first phrase');}
   if(v==='pass'){say('Hand it over');chime([1047,1568]);navigator.vibrate?.([120,80,120])}
-  if(v==='await')say('Waiting for them');
+  
   if(v==='check'){shown=peaks(draft);say('Backwards');await wait(560);if(me===job){await play(reverse(draft));if(me===job)say(G.ref?'Send it?':'Happy with it?')}}
   if(v==='sent'){try{shown=peaks(await clip('a'))}catch{}}
   if(v==='copy'||v==='guess'){
-    if(from==='await'){chime();navigator.vibrate?.([90,60,90]);say("It's here")}
+    if(from==='await'){if(document.hidden)notify('Your turn',"There's a phrase to copy");chime();navigator.vibrate?.([90,60,90]);say("It's here")}
     if(v==='guess'){$('#guess').value=''}
     try{const t=reverse(await clip(v==='copy'?'a':'b'));if(me!==job)return;shown=peaks(t)}catch{if(me===job)say("Couldn't load it");return}
     if(ctx?.state==='running'){await wait(from==='await'?900:450);if(me===job)listen()}else say('Tap Listen');
   }
   if(v==='done'){
     say(outcome(round()));const good=round().result!=='no';
-    chime(good?[1047,1319,1568,2093]:[784,587]);if(from==='sent')navigator.vibrate?.(120);
+    if(document.hidden&&from==='sent')notify(outcome(round()),'Tap to see the result');chime(good?[1047,1319,1568,2093]:[784,587]);if(from==='sent')navigator.vibrate?.(120);
     heard(text());
     if(from==='sent'){await wait(900);if(me===job)hear('r',pills.children[2])}
   }
@@ -538,6 +559,44 @@ async function listen(){
     await play(t);if(me===job&&!rec)say(v==='guess'?'What was it?':v==='copy'?'Now copy that':G.ref?'Send it?':'Happy with it?');
   }catch{if(me===job)say("Couldn't load it")}
 }
+/* what the other phone is doing, told live */
+let peer=null,line=null,nudged=false;
+const here=()=>!!peer&&peer.s!=='away'&&Date.now()-peer.at<21000;
+const DOING={rec:"They're recording",play:"They're listening",wrapped:"They're opening it",say:'They have a phrase',check:"They're checking it",copy:"They're about to copy",guess:"They're guessing",done:"They're on the results",end:"They're on the scores",lobby:"They're joining",sent:"They're waiting for you",await:"They're waiting for you"};
+const mine=()=>document.hidden?'away':rec?'rec':screen==='end'?'end':screen!=='play'?'lobby':playing&&view!=='done'?'play':view;
+function showPeer(){
+  const p=$('#peer');if(!G?.ref||screen!=='play'){p.hidden=true;return}
+  const on=here(),waiting=view==='sent'||view==='await',t=on?DOING[peer.s]||"They're here":G.s.joined?"They've stepped away":"They haven't joined yet";
+  p.hidden=waiting;p.className=on?peer.s==='rec'?'rec':'here':'';p.lastElementChild.textContent=t;
+  if(waiting)say(on&&(peer.s==='sent'||peer.s==='await')?'Nearly there':t);
+}
+async function goLive(g){
+  let last='',at=0;const beat=(force)=>{const s=mine();if(!l||(!force&&s===last&&Date.now()-at<7000))return;last=s;at=Date.now();l.send({seat:g.seat,s})};let l=null,was=null;
+  l=await g.ref.live(m=>{if(G!==g)return;if(m.hi)return beat(true);if(m.seat===g.seat)return;peer={s:m.s,at:Date.now()};if(!here()!==!was||peer.s!==was){was=here()?peer.s:null;render();showPeer()}});
+  if(G!==g)return l.stop();
+  line={stop(){clearInterval(t);l.stop();peer=null},beat};l.send({hi:1});
+  const t=setInterval(()=>{beat();const on=here();if(!on&&was){was=null;render();showPeer()}},350);beat(true);
+}
+/* a nudge is kept with the game, so it still arrives if they come back later */
+async function nudge(){
+  if(nudged)return;nudged=true;render();chime([880,1175]);
+  try{await save({poke:{['s'+(1-G.seat)]:Date.now()}})}catch{failed()}
+  setTimeout(()=>{nudged=false;if(G)render()},6000);
+}
+let poking=0;
+function poked(){
+  const n=G?.ref&&G.s.poke?.['s'+G.seat];if(!n||n<=(kept('bc-poke')||0))return;
+  if(rec||playing||document.hidden){if(document.hidden&&poking!==n){poking=n;notify("They're waiting for you","Tap to take your turn")}return}
+  keep('bc-poke',n);if(Date.now()-n>864e5||view==='sent'||view==='await'||screen!=='play')return;
+  const p=$('#poke');p.querySelector('b').textContent="Oi! They're waiting for you";p.hidden=true;void p.offsetWidth;p.hidden=false;card.classList.remove('poked');void card.offsetWidth;card.classList.add('poked');
+  [600,1040,1500].forEach(t=>setTimeout(()=>{chime([330]);navigator.vibrate?.(70)},t));
+  clearTimeout(p.t);p.t=setTimeout(()=>{p.hidden=true;card.classList.remove('poked')},3400);
+}
+setInterval(poked,500);
+let sw=null;
+function askNotify(){try{if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').then(r=>sw=r).catch(()=>{});if('Notification'in window&&Notification.permission==='default')Notification.requestPermission()?.catch?.(()=>{})}catch{}}
+function notify(title,body){try{if('Notification'in window&&Notification.permission==='granted')(sw?.showNotification?sw.showNotification(title,{body,tag:'bc',renotify:true,vibrate:[120,80,120]}):new Notification(title,{body}))}catch{}}
+
 /* a = what was said, b = the copy as recorded, r = the copy reversed */
 async function hear(k,btn,r=G.r){
   const me=++job;stopSound();document.querySelectorAll('.on').forEach(b=>b.classList.remove('on'));audio();btn.classList.add('on');
@@ -598,6 +657,7 @@ main.onclick=async()=>{
   if(busy)return;
   if(view==='say'||view==='copy')return capture();
   if(view==='guess')return listen();
+  if(view==='sent'||view==='await')return nudge();
   if(view==='mine'){covered=false;wrapped=true;render();return}
   if(view==='wrapped'){wrapped=false;render();return}
   if(view==='pass'){covered=false;render();return}
@@ -613,6 +673,7 @@ main.onclick=async()=>{
 left.onclick=()=>{audio();if(view==='guess'){recopy=true;render()}else listen()};
 right.onclick=async()=>{
   audio();
+  if(view==='sent'||view==='await')return window.open(invite('Your turn on Backwards Christmas.'),'_blank','noopener');
   if(view==='say')deal(()=>{pickSecret()});
   else if(view==='check'){draft=null;render()}
   else if(view==='guess')settle(round().guesses||[],true);
@@ -653,8 +714,8 @@ function finish(){
     l.append(d,b);return l}));
 }
 $('#more').onclick=async()=>{audio();stopSound();try{if(G.r>=G.s.total)await save({total:G.s.total+SET});startRound()}catch{}};
-function leave(){stopSound();job++;rec?.stop();G?.stop?.();G=null;view='';draft=null;clips.clear();tab('bc-on',null);tab('bc-mode',null);show('start')}
-$('#home').onclick=leave;$('#quit').onclick=()=>{if(G?.ref&&G.r>=G.s.total)keep('bc-game',null);leave()};
+function leave(){stopSound();line?.stop();line=null;$('#poke').hidden=true;job++;rec?.stop();G?.stop?.();G=null;view='';draft=null;clips.clear();tab('bc-on',null);tab('bc-mode',null);show('start')}
+$('#home').onclick=leave;$('#quit').onclick=()=>{if(G?.ref&&G.r>=G.s.total)keep('bc-game5',null);leave()};
 
 /* one phone */
 const goOne=async()=>{tab('bc-mode','one');if(!await askMic(goOne))return;how('one')};$('#one').onclick=goOne;
@@ -662,7 +723,7 @@ const goOne=async()=>{tab('bc-mode','one');if(!await askMic(goOne))return;how('o
 let chosen='one';
 const seg=()=>document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',!!b.dataset.c===cheeky));
 function how(mode){chosen=mode;show('how');seg();
-  $('#hb').textContent=mode==='one'?'One records 6, then hands the phone over once':'You record 6, they guess all 6';
+  $('#hb').textContent=mode==='one'?'One records 5, then hands the phone over once':'You record 5, they guess all 5';
   $('#ht').textContent=mode==='one'?'Swap the phone every phrase':'Swap who records every phrase'}
 $('#how').onclick=e=>{const b=e.target.closest('button');if(!b)return;if('c' in b.dataset){cheeky=!!b.dataset.c;keep('bc-cheeky',cheeky);return seg()}audio();const batch=!!b.dataset.b;
   if(chosen==='one'){clips.clear();G={r:0,s:{...fresh(),batch}};startRound()}else create(batch)};
@@ -674,63 +735,65 @@ async function store(){
   const db=window.claude?.use?await Promise.race([window.claude.use('db'),wait(12000)]):null;if(!db)throw no;return db;
 }
 const lock=on=>{for(const b of document.querySelectorAll('#pick button,#code'))b.disabled=on};
-function lobby(){show('lobby');$('#pick').hidden=false;$('#made').hidden=true;lmsg.textContent='';lock(false);const k=kept('bc-game');$('#resume').hidden=!k;if(k)$('#resume').textContent='Carry on '+k.code}
+function lobby(){show('lobby');$('#pick').hidden=false;$('#made').hidden=true;lmsg.textContent='';lock(false);const k=kept('bc-game5');$('#resume').hidden=!k;if(k)$('#resume').textContent='Carry on '+k.code}
 const goTwo=async()=>{tab('bc-mode','two');if(await askMic(goTwo))lobby()};$('#two').onclick=goTwo;
 const refused="You can look but not play yet. Ask for Editor access to the game.";
 function attach(ref,code,seat,s,r){
   clips.clear();G={ref,code,seat,s,r:0};G.r=r!=null&&r<=firstOpen()?r:firstOpen();
   if(s.batch&&G.r<s.total&&speaker(G.r)===seat&&unsaid(G.r)>=0)G.r=unsaid(G.r);
-  $('#nudge').href=invite('Your turn on Backwards Christmas');$('#invite').href=invite(`Play Backwards Christmas with me. Code ${code}.`);
-  let had=!!s.joined;const mine=G;
+  $('#invite').href=invite(`Play Backwards Christmas with me. Code ${code}.`);
+  let had=!!s.joined;const mine0=G;
   G.stop=ref.onSnapshot(d=>{
-    if(G!==mine||!d.exists)return;G.s=d.data();
+    if(G!==mine0||!d.exists)return;G.s=d.data();poked();
     if(G.s.joined&&!had){had=true;chime();$('#mh').textContent="They're in";step(2)}
-    if(screen==='end'){$('#more').textContent=G.r<G.s.total?'Carry on':'6 more, swap roles'}else render();
-  },()=>{if(G===mine&&screen==='play')say('Lost the connection')});
+    if(screen==='end'){$('#more').textContent=G.r<G.s.total?'Carry on':'5 more, swap roles'}else render();
+  },()=>{if(G===mine0&&screen==='play')say('Lost the connection')});
   remember();
+  line?.stop();line=null;goLive(mine0).catch(()=>{});
 }
 $('#create').onclick=()=>how('two');
 async function create(batch){
-  lobby();lock(true);lmsg.textContent='Setting it up';
+  askNotify();lobby();lock(true);lmsg.textContent='Setting it up';
   try{
     const db=await store(),A='BCDFGHJKLMNPRSTVWXZ';let code,ref;
     for(let i=0;i<5;i++){code=Array.from({length:4},()=>A[Math.floor(Math.random()*A.length)]).join('');ref=db.doc('games/'+code);break}
     const s={...fresh(),batch,made:Date.now()};await ref.set(s);attach(ref,code,0,s);
-    $('#mh').textContent='Your game code';step(1);$('#first').textContent=s.batch?'Record all 6':'Record a phrase';$('#bigcode').textContent=code;$('#pick').hidden=true;$('#made').hidden=false;
+    $('#mh').textContent='Your game code';step(1);$('#first').textContent=s.batch?'Record all 5':'Record a phrase';$('#bigcode').textContent=code;$('#pick').hidden=true;$('#made').hidden=false;
   }catch(e){lmsg.textContent=typeof e==='string'?e:e?.code==='invalid_argument'?refused:"That didn't work. Try again."}
   lock(false);
 }
 const step=n=>{$('#s1').classList.toggle('now',n===1);$('#s2').classList.toggle('now',n===2)};
 $('#invite').addEventListener('click',()=>setTimeout(step,400,2));
 $('#first').onclick=()=>{audio();startRound()};
+async function freeSeat(ref){const on=new Set(),l=await ref.live(m=>{if(m.seat!=null&&m.s!=='away')on.add(m.seat)});l.send({hi:1});await wait(1600);l.stop();return on.has(1)&&!on.has(0)?0:1}
 async function enterGame(code){
   code=code.toUpperCase().replace(/[^A-Z]/g,'');if(code.length!==4){lmsg.textContent='The code is four letters.';return}
   lock(true);lmsg.textContent='Finding the game';
   try{
     const ref=(await store()).doc('games/'+code),d=await ref.get();if(!d.exists)throw"Can't find that game. Check the code.";
-    const k=kept('bc-game'),again=k?.code===code,seat=again?k.seat:1;
+    const k=kept('bc-game5'),again=k?.code===code,seat=again?k.seat:d.data().joined?await freeSeat(ref):1;
     if(!again)await ref.update({joined:true});
     attach(ref,code,seat,d.data(),again?k.r:null);G.r>=G.s.total?finish():startRound();
   }catch(e){lmsg.textContent=typeof e==='string'?e:e?.code==='invalid_argument'?refused:"That didn't work. Try again."}
   lock(false);
 }
-const goJoin=async()=>{if(await askMic(goJoin))enterGame($('#code').value)};$('#join').onclick=goJoin;
+const goJoin=async()=>{if(await askMic(goJoin)){askNotify();enterGame($('#code').value)}};$('#join').onclick=goJoin;
 $('#code').onkeydown=e=>{if(e.key==='Enter'){e.target.blur();$('#join').click()}};
-$('#resume').onclick=()=>{audio();enterGame(kept('bc-game').code)};
+$('#resume').onclick=()=>{audio();enterGame(kept('bc-game5').code)};
 
 $('#again').onclick=()=>{sheet.hidden=true;then?.()};
 $('#usefile').onclick=()=>{byFile=true;sheet.hidden=true;then?.()};
 $('#copy').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(LINK+(G?.code?'#game-'+G.code:''));b.textContent='Copied'}catch{$('#sheet p').textContent=LINK;$('#sheet p').style.userSelect='text'}};
-document.addEventListener('visibilitychange',()=>{if(document.hidden)rec?.stop()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)rec?.stop();line?.beat(true);poked()});
 addEventListener('resize',fit);
 function fromLink(){const m=/^#game-([a-z]{4})$/i.exec(location.hash);if(!m)return false;if(G?.code===m[1].toUpperCase())return true;lobby();$('#code').value=m[1].toUpperCase();lmsg.textContent='Tap Join to play.';return true}
 addEventListener('hashchange',()=>{if(screen==='start'||screen==='lobby')fromLink()});
 
 show('start');
-const BUILD='1798112294';
+const BUILD='1798113190';
 fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():BUILD).then(v=>{v=v.trim();if(/^\d+$/.test(v)&&v>BUILD&&screen!=='play'&&!location.search.includes(v))location.replace(location.pathname+'?b='+v+location.hash)}).catch(()=>{});
 /* back where you were after a reload, including the one that follows allowing the microphone */
-if(tab('bc-on')&&kept('bc-game')?.code===tab('bc-on')){lobby();enterGame(tab('bc-on'))}else if(!fromLink()&&tab('bc-mode')==='two')lobby();
+if(tab('bc-on')&&kept('bc-game5')?.code===tab('bc-on')){lobby();enterGame(tab('bc-on'))}else if(!fromLink()&&tab('bc-mode')==='two')lobby();
 document.fonts?.ready.then(fit);requestAnimationFrame(paint);
 }
 </script>
